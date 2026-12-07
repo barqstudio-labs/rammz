@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رَمْز — صانع رموز QR بالعربية: واتساب، واي فاي، رابط</title>
+<meta name="description" content="اصنع رمز QR مجانًا بدون إنترنت: رابط واتساب برسالة جاهزة، شبكة واي فاي، رابط، نص، اتصال أو بريد. تنزيل PNG وSVG بألوان وحجم تختارهما، والبيانات لا تغادر جهازك.">
+<meta name="theme-color" content="#0f5c5a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">ر</span>
+    <div><h1>رَمْز</h1><p>صانع رموز QR، بدون إنترنت وبدون حساب</p></div>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>نوع الرمز</h2>
+    <div class="tabs" id="tabs" role="tablist" aria-label="نوع الرمز">
+      <button type="button" role="tab" data-type="whatsapp" aria-selected="true">واتساب</button>
+      <button type="button" role="tab" data-type="wifi" aria-selected="false">واي فاي</button>
+      <button type="button" role="tab" data-type="url" aria-selected="false">رابط</button>
+      <button type="button" role="tab" data-type="text" aria-selected="false">نص</button>
+      <button type="button" role="tab" data-type="tel" aria-selected="false">اتصال</button>
+      <button type="button" role="tab" data-type="email" aria-selected="false">بريد</button>
+    </div>
+
+    <div class="pane" data-pane="whatsapp">
+      <label class="lbl" for="waCountry">الدولة</label>
+      <select id="waCountry"></select>
+      <label class="lbl" for="waNumber">رقم الهاتف</label>
+      <input id="waNumber" type="text" inputmode="tel" dir="ltr" autocomplete="off" placeholder="010 0123 4567">
+      <label class="lbl" for="waText">رسالة جاهزة (اختياري)</label>
+      <textarea id="waText" rows="2" placeholder="مرحبًا، أريد الاستفسار عن..."></textarea>
+      <p class="hint">يفتح الرمز محادثة واتساب مع الرقم مباشرة دون حفظه في جهات الاتصال.</p>
+    </div>
+
+    <div class="pane" data-pane="wifi" hidden>
+      <label class="lbl" for="wfSsid">اسم الشبكة</label>
+      <input id="wfSsid" type="text" dir="ltr" autocomplete="off" spellcheck="false">
+      <label class="lbl" for="wfSec">نوع الحماية</label>
+      <select id="wfSec">
+        <option value="WPA">WPA / WPA2 / WPA3</option>
+        <option value="WEP">WEP</option>
+        <option value="nopass">بدون كلمة مرور</option>
+      </select>
+      <label class="lbl" for="wfPass">كلمة المرور</label>
+      <input id="wfPass" type="text" dir="ltr" autocomplete="off" spellcheck="false">
+      <label class="op"><input type="checkbox" id="wfHidden"><span>الشبكة مخفية</span></label>
+      <p class="hint">كلمة المرور تدخل في الرمز نفسه ولا تُرسل إلى أي مكان. أي شخص يمسح الرمز يرى الشبكة وكلمتها، فاطبعه حيث تريد.</p>
+    </div>
+
+    <div class="pane" data-pane="url" hidden>
+      <label class="lbl" for="urlIn">الرابط</label>
+      <input id="urlIn" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="example.com">
+    </div>
+
+    <div class="pane" data-pane="text" hidden>
+      <label class="lbl" for="txtIn">النص</label>
+      <textarea id="txtIn" rows="3" placeholder="أي نص عربي أو إنجليزي"></textarea>
+    </div>
+
+    <div class="pane" data-pane="tel" hidden>
+      <label class="lbl" for="telCountry">الدولة</label>
+      <select id="telCountry"></select>
+      <label class="lbl" for="telIn">رقم الهاتف</label>
+      <input id="telIn" type="text" inputmode="tel" dir="ltr" autocomplete="off" placeholder="010 0123 4567">
+    </div>
+
+    <div class="pane" data-pane="email" hidden>
+      <label class="lbl" for="emAddr">البريد الإلكتروني</label>
+      <input id="emAddr" type="email" dir="ltr" autocomplete="off" placeholder="name@example.com">
+      <label class="lbl" for="emSub">الموضوع (اختياري)</label>
+      <input id="emSub" type="text">
+      <label class="lbl" for="emBody">النص (اختياري)</label>
+      <textarea id="emBody" rows="2"></textarea>
+    </div>
+  </section>
+
+  <section class="card result" aria-live="polite">
+    <h2>الرمز</h2>
+    <p class="err" id="err" role="alert"></p>
+    <div class="qr-wrap" id="qrWrap"><div class="qr-empty" id="qrEmpty">أدخل البيانات ليظهر الرمز هنا</div></div>
+    <p class="warn" id="warn"></p>
+    <div class="acts">
+      <button class="primary small" id="btnPng" type="button" disabled>تنزيل PNG</button>
+      <button class="ghost small" id="btnSvg" type="button" disabled>تنزيل SVG</button>
+      <button class="ghost small" id="btnCopy" type="button" disabled>نسخ المحتوى</button>
+      <button class="ghost small" id="btnPrint" type="button" disabled>طباعة</button>
+    </div>
+    <p class="payload" id="payload" dir="ltr"></p>
+  </section>
+
+  <section class="card">
+    <h2>الشكل</h2>
+    <div class="grid2">
+      <div>
+        <label class="lbl" for="ecc">مستوى تصحيح الأخطاء</label>
+        <select id="ecc">
+          <option value="L">منخفض (٧٪) رمز أبسط</option>
+          <option value="M" selected>متوسط (١٥٪)</option>
+          <option value="Q">عالٍ (٢٥٪)</option>
+          <option value="H">أعلى (٣٠٪) للطباعة الخشنة</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl" for="size">حجم ملف PNG: <b id="sizeOut">١٠٢٤</b> بكسل</label>
+        <input id="size" type="range" min="256" max="2048" step="128" value="1024">
+      </div>
+      <div>
+        <label class="lbl" for="fg">لون الرمز</label>
+        <input id="fg" type="color" value="#0b2f2e">
+      </div>
+      <div>
+        <label class="lbl" for="bg">لون الخلفية</label>
+        <input id="bg" type="color" value="#ffffff">
+      </div>
+    </div>
+    <p class="hint">أفضل نتيجة: رمز غامق على خلفية فاتحة. التباين الضعيف يمنع الكاميرا من القراءة.</p>
+  </section>
+
+  <section class="card">
+    <h2>ملاحظات</h2>
+    <ul class="notes">
+      <li>كل شيء يجري على جهازك؛ لا يوجد خادم ولا تتبّع.</li>
+      <li>جرّب مسح الرمز بهاتفك قبل الطباعة أو النشر.</li>
+      <li>«QR Code» علامة مسجّلة لشركة DENSO WAVE.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>رَمْز — واجهة عربية مبنية على مكتبة qrcode-generator مفتوحة المصدر (رخصة MIT). التفاصيل في ملف NOTICE المرفق بالموقع.</span>
+</footer>
+<script src="qrcode.js"></script>
+<script src="payload.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

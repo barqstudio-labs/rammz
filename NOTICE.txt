@@ -1,0 +1,21 @@
+Rammz (رَمْز)
+=============
+Rammz is an Arabic-language QR code maker built around the open-source
+library "QR Code Generator for JavaScript" (qrcode-generator) by Kazuhiko Arase.
+
+Upstream project : https://github.com/kazuhikoarase/qrcode-generator
+Upstream licence : MIT, Copyright (c) 2009 Kazuhiko Arase
+Upstream file    : js/dist/qrcode.js (commit 83b7e8f), included UNMODIFIED as qrcode.js.
+The upstream licence text is included in full in the file LICENSE.
+
+"QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
+
+Changes made by Rammz contributors (all in separate files, none inside qrcode.js):
+1. New Arabic, right-to-left user interface (index.html, styles.css).
+2. New payload builders for WhatsApp links, Wi-Fi, URL, text, phone and email (payload.js).
+3. New rendering code: SVG output, PNG export on a canvas, colour and size controls (app.js).
+4. Contrast check between the code colour and the background (payload.js).
+5. Offline support through a service worker and a web app manifest (sw.js, manifest.webmanifest).
+6. New icon and tests (icon.svg, icon-*.png, test.js).
+
+No code from any proprietary application is used.
