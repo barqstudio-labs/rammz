@@ -38,6 +38,11 @@
     return ids.every(function (id) { return !$(id).value.trim(); });
   }
 
+  function pngPixels(qr, wanted) {
+    var total = qr.getModuleCount() + 8;
+    return Math.max(1, Math.floor(wanted / total)) * total;
+  }
+
   function svgMarkup(qr, fg, bg, quiet) {
     var n = qr.getModuleCount();
     var total = n + quiet * 2;
@@ -66,6 +71,7 @@
     warn.textContent = '';
     if (!ok) {
       state.qr = null; state.payload = '';
+      $('sizeOut').textContent = '—';
       wrap.innerHTML = '<div class="qr-empty" id="qrEmpty">أدخل البيانات ليظهر الرمز هنا</div>';
       $('payload').textContent = '';
       return;
@@ -79,6 +85,7 @@
       state.qr = null; state.payload = '';
       err.textContent = 'المحتوى طويل جدًا لرمز QR. اختصر النص أو اخفض مستوى تصحيح الأخطاء.';
       ['btnPng', 'btnSvg', 'btnCopy', 'btnPrint'].forEach(function (id) { $(id).disabled = true; });
+      $('sizeOut').textContent = '—';
       wrap.innerHTML = '<div class="qr-empty">تعذّر إنشاء الرمز</div>';
       $('payload').textContent = '';
       return;
@@ -88,7 +95,8 @@
     var ratio = P.contrast($('fg').value, $('bg').value);
     if (ratio < 4) warn.textContent = 'تنبيه: التباين بين اللونين ضعيف (' + arDigits(ratio.toFixed(1)) + ' من ٢١). قد لا تقرأ الكاميرا الرمز.';
     else if (P.contrast($('fg').value, '#000000') > P.contrast($('bg').value, '#000000')) warn.textContent = 'تنبيه: الرمز أفتح من الخلفية. بعض الماسحات لا تقرأ الرمز المعكوس.';
-    $('sizeOut').textContent = arDigits($('size').value);
+    var px = pngPixels(state.qr, Number($('size').value));
+    $('sizeOut').textContent = arDigits(px) + '×' + arDigits(px) + ' بكسل';
   }
 
   function download(blob, name) {
@@ -109,8 +117,8 @@
     if (!state.qr) return;
     var qr = state.qr, n = qr.getModuleCount(), quiet = 4, total = n + quiet * 2;
     var size = Number($('size').value);
-    var cell = Math.max(1, Math.floor(size / total));
-    var px = cell * total;
+    var px = pngPixels(qr, size);
+    var cell = px / total;
     var cv = document.createElement('canvas');
     cv.width = px; cv.height = px;
     var g = cv.getContext('2d');
