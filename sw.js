@@ -1,5 +1,5 @@
-const CACHE = 'rammz-v3';
-const ASSETS = ['./', './index.html', './qrcode.js', './payload.js', './app.js', './styles.css', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const CACHE = 'rammz-v4';
+const ASSETS = ['./', './index.html', './qrcode.js', './payload.js', './app.js', './styles.css', './nawa.js', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
