@@ -19,3 +19,5 @@ Changes made by Rammz contributors (all in separate files, none inside qrcode.js
 6. New icon and tests (icon.svg, icon-*.png, test.js).
 
 No code from any proprietary application is used.
+
+خط الواجهة: Readex Pro — SIL Open Font License 1.1 (انظر OFL-ReadexPro.txt).
