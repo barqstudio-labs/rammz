@@ -81,6 +81,7 @@
   --disabled-bg: var(--surface-3);
   --disabled-ink: var(--ink-3);
   --disabled-line: var(--line);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* semantic — fixed across the family, AA on their soft backgrounds */
   --ok: #1f6b4a;
